@@ -9,7 +9,7 @@ WELCOME_TEXT = (
 )
 
 # Настройки кнопки "📸 Портфолио"
-PORTFOLIO_URL = "https://t.me/jensheny"  # Ссылка, куда ведёт кнопка (Instagram, сайт или ТГ)
+PORTFOLIO_URL = "https://t.me/+7NIkcum_v19mMjEy"  # Ссылка, куда ведёт кнопка (Instagram, сайт или ТГ)
 PORTFOLIO_BTN_TEXT = "👨‍💻 Написать разработчику"  # Надпись на самой кнопке
 PORTFOLIO_TEXT = (
     "📸 <b>Здесь может быть ссылка на ваше портфолио:</b>\n\n"
