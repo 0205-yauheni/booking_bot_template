@@ -234,6 +234,38 @@ async def admin_toggle_slot_list(callback: CallbackQuery):
         parse_mode="HTML"
     )
     await callback.answer()
+
+# Обработка нажатия на конкретный слот для его закрытия (обед / перерыв)
+@router.callback_query(F.data.startswith("ts_off|"))
+async def admin_toggle_slot_confirm(callback: CallbackQuery):
+    # Проверяем права доступа (в демо-режиме пускает всех)
+    if not is_admin(callback.from_user.id):
+        return
+
+    # Разбираем данные из кнопки: индекс дня и выбранное время
+    _, day_idx_str, slot_time = callback.data.split("|")
+    day_idx = int(day_idx_str)
+
+    # Загружаем базу и проверяем, существует ли ещё этот день
+    data = load_data()
+    days = list(data.get("schedule", {}).keys())
+    if day_idx >= len(days):
+        await callback.answer("День не найден.", show_alert=True)
+        return
+
+    day = days[day_idx]
+    # Если слот есть в расписании — удаляем его и сохраняем базу
+    if slot_time in data["schedule"].get(day, []):
+        data["schedule"][day].remove(slot_time)
+        save_data(data)
+        await callback.message.edit_text(
+            f"✅ Слот <b>{slot_time}</b> на <b>{day}</b> успешно закрыт.",
+            parse_mode="HTML"
+        )
+    else:
+        await callback.answer("Это окно уже занято или закрыто.", show_alert=True)
+    await callback.answer()
+
 # --- 3. УДАЛЕНИЕ ДНЯ ИЗ РАСПИСАНИЯ ---
 @router.callback_query(F.data == "adm:del_day_menu")
 async def admin_del_day_menu(callback: CallbackQuery):
